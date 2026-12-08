@@ -105,16 +105,16 @@
         .notte { background: var(--notte); color: #fff; }
         .notte .section-label { color: #7fb0ff; }
         .notte .section-desc { color: rgba(255,255,255,0.6); }
-        .shots { columns: 3 300px; column-gap: 18px; }
-        .shot { break-inside: avoid; margin: 0 0 18px; background: var(--notte-card); border: 1px solid var(--notte-bordo); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition-base); }
-        .shot:hover { border-color: rgba(127,176,255,0.35); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
-        .shot-img { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
-        .shot-img img { display: block; width: 100%; height: auto; }
-        .shot figcaption { padding: 14px 16px 16px; }
+        .shots { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+        .shot { margin: 0; background: var(--notte-card); border: 1px solid var(--notte-bordo); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition-base); }
+        .shot:hover { border-color: rgba(127,176,255,0.35); box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
+        .shot-img { display: block; width: 100%; padding: 0; border: 0; background: #0a0f1d; cursor: zoom-in; }
+        .shot-img img { display: block; width: auto; max-width: 100%; height: auto; max-height: 720px; margin: 0 auto; }
+        .shot figcaption { padding: 18px 24px 22px; }
         .shot-meta { display: flex; align-items: center; gap: 10px; }
-        .shot-nome { font-weight: 700; font-size: 14px; }
+        .shot-nome { font-weight: 700; font-size: 17px; }
         .shot-data { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.5); padding: 2px 8px; border: 1px solid var(--notte-bordo); border-radius: 100px; }
-        .shot-quote { margin-top: 6px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.78); }
+        .shot-quote { margin-top: 8px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.78); }
         .nota { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 14px; line-height: 1.6; text-align: center; }
 
         /* ═══════ RISPONDO IO ═══════ */
@@ -166,7 +166,8 @@
             .numero + .numero { border-left: 0; border-top: 1px solid var(--notte-bordo); }
             .section { padding: 52px 0; }
             .citazione { padding: 48px 0; }
-            .shots { columns: 1; }
+            .shots { gap: 20px; }
+            .shot figcaption { padding: 14px 16px 16px; }
         }
     </style>
     <script>if (/[?&]embed=1/.test(location.search)) document.documentElement.className = 'embed';</script>
@@ -200,7 +201,7 @@
         <div class="hero-body container">
             <p class="hero-label">Feedback dei clienti</p>
             <h1 class="hero-title">Le parole dei clienti.<br><span class="accent">Le loro operazioni.</span></h1>
-            <p class="hero-sub">Testimonianze dal vivo e messaggi che i clienti di Scalping Open Flow ci mandano dopo le sessioni. I cognomi sono coperti per privacy.</p>
+            <p class="hero-sub">Testimonianze dal vivo e messaggi che i clienti di Scalping Open Flow ci mandano dopo le sessioni.</p>
             <div class="numeri">
                 <div class="numero"><b id="n-video">3</b><span>testimonianze video</span></div>
                 <div class="numero"><b id="n-shot">12</b><span>messaggi dei clienti</span></div>
