@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<!-- PAGINA GEMELLA: testimonial.html (per Luca) ha lo stesso contenuto.
+     Si modifica SOLO feedback.html, poi: python3 genera-testimonial.py, e si caricano TUTTE E DUE. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalping Open Flow — Feedback dei clienti</title>
+    <meta name="description" content="Testimonianze video e messaggi reali dei clienti di Scalping Open Flow.">
+    <link rel="icon" type="image/png" href="favicon-v2.png">
+    <style>
+        @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+        @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(plexmono-400.woff2) format('woff2'); }
+        @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(plexmono-500.woff2) format('woff2'); }
+        @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(plexmono-600.woff2) format('woff2'); }
+        @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(plexmono-700.woff2) format('woff2'); }
+        @font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(dmsans.woff2) format('woff2'); }
+        :root {
+            --bg-primary: #f7f8fb; --bg-card: #ffffff;
+            --border-subtle: rgba(0,0,0,0.06); --border-medium: rgba(0,0,0,0.10);
+            --text-primary: #1a1f36; --text-secondary: #5a6278; --text-muted: #8d95a8;
+            --accent-brand: #3d6fb5; --accent-brand-bg: rgba(61,111,181,0.08);
+            --blu-neon: #2f7bff; --verde-neon: #22c55e;
+            --notte: #070b16; --notte-card: #0f1628; --notte-bordo: rgba(255,255,255,0.08);
+            --font-body: 'DM Sans', sans-serif; --font-mono: 'IBM Plex Mono', monospace;
+            --radius-md: 10px; --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.04);
+            --shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.18);
+            --transition-base: 0.2s ease;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-font-smoothing: antialiased; }
+        body { font-family: var(--font-body); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* ═══════ NAVBAR (come index.html) ═══════ */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .nav-brand { display: flex; align-items: center; text-decoration: none; }
+        .nav-brand picture { display: flex; align-items: center; }
+        .nav-logo-img { height: 36px; width: auto; }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .nav-whatsapp { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; background: #25d366; padding: 7px 16px; border-radius: 100px; border: 1px solid #25d366; text-decoration: none; white-space: nowrap; transition: var(--transition-base); }
+        .nav-whatsapp svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .nav-whatsapp:hover { filter: brightness(1.08); }
+        .nav-back { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-brand); background: #fff; padding: 7px 18px; border-radius: 100px; border: 1px solid var(--accent-brand); text-decoration: none; white-space: nowrap; transition: var(--transition-base); }
+        .nav-back:hover { background: var(--accent-brand-bg); }
+
+        /* ═══════ APERTURA: banner nero + titolo + numeri ═══════ */
+        .hero { padding-top: 64px; background: var(--notte); color: #fff; text-align: center; position: relative; overflow: hidden; }
+        .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 220px; background: radial-gradient(60% 100% at 50% 100%, rgba(47,123,255,0.22), transparent 70%); pointer-events: none; }
+        .hero-banner { display: block; width: 100%; height: 300px; object-fit: cover; object-position: center; }
+        .hero-body { position: relative; z-index: 1; padding: 8px 0 56px; }
+        .hero-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: #7fb0ff; margin-bottom: 10px; }
+        .hero-title { font-size: clamp(30px, 5vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px; }
+        .hero-title .accent { background: linear-gradient(90deg, #5aa2ff, #2f7bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-sub { font-size: clamp(15px, 2vw, 18px); color: rgba(255,255,255,0.68); max-width: 560px; margin: 0 auto 30px; line-height: 1.65; }
+        .numeri { display: inline-flex; gap: 0; border: 1px solid var(--notte-bordo); border-radius: 100px; background: rgba(255,255,255,0.04); overflow: hidden; }
+        .numero { padding: 12px 26px; display: flex; align-items: baseline; gap: 8px; }
+        .numero + .numero { border-left: 1px solid var(--notte-bordo); }
+        .numero b { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: #fff; }
+        .numero span { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+        /* ═══════ SEZIONI ═══════ */
+        .section { padding: 72px 0; }
+        .section-header { margin-bottom: 32px; text-align: center; }
+        .section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-brand); margin-bottom: 8px; }
+        .section-title { font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -0.01em; }
+        .section-desc { font-size: 15px; color: var(--text-secondary); margin: 8px auto 0; max-width: 620px; }
+
+        /* ═══════ VIDEO (stesso sistema di index.html) ═══════ */
+        .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .video-card { background: var(--bg-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; transition: var(--transition-base); }
+        .video-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(26,31,54,0.12); }
+        .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0f1628, #070b16); overflow: hidden; }
+        .video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video-poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; background: #0f1424 center / cover no-repeat; display: flex; align-items: center; justify-content: center; }
+        .video-play { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(255,255,255,0.15), var(--shadow-lg); transition: var(--transition-base); }
+        .video-poster:hover .video-play { transform: scale(1.07); }
+        .video-play svg { width: 26px; height: 26px; margin-left: 4px; fill: var(--accent-brand); }
+        .video-attesa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(255,255,255,0.55); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+        .video-attesa svg { width: 30px; height: 30px; fill: rgba(127,176,255,0.6); }
+        .video-info { padding: 16px 18px 18px; }
+        .video-nome { font-weight: 700; font-size: 16px; }
+        .video-riga { font-size: 13px; color: var(--text-muted); }
+        .video-solo { max-width: 820px; margin: 56px auto 0; text-align: center; }
+        .solo-titolo { font-size: clamp(20px, 2.6vw, 26px); font-weight: 700; color: #fff; margin-bottom: 22px; }
+        .video-solo .video-card { text-align: left; color: var(--text-primary); }
+
+        .wa-sotto { text-align: center; margin-top: 36px; }
+        .wa-chi { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+        .btn-wa { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: #fff; background: #25d366; padding: 14px 30px; border-radius: 100px; text-decoration: none; box-shadow: 0 8px 22px rgba(37,211,102,0.32); transition: var(--transition-base); }
+        .btn-wa svg { width: 20px; height: 20px; }
+        .btn-wa:hover { filter: brightness(1.06); transform: translateY(-2px); }
+
+        /* ═══════ CITAZIONE GRANDE ═══════ */
+        .citazione { padding: 64px 0; text-align: center; background: linear-gradient(120deg, #0b1a3a 0%, #102a63 55%, #0b1a3a 100%); color: #fff; position: relative; overflow: hidden; }
+        .citazione::before { content: '“'; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); font-size: 240px; line-height: 1; color: rgba(255,255,255,0.06); font-family: Georgia, serif; }
+        .citazione p { position: relative; font-size: clamp(22px, 3.6vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; max-width: 820px; margin: 0 auto; }
+        .citazione cite { position: relative; display: block; margin-top: 16px; font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #7fb0ff; }
+        .citazione.chiara { background: var(--bg-primary); color: var(--text-primary); }
+        .citazione.chiara::before { color: rgba(61,111,181,0.08); }
+        .citazione.chiara cite { color: var(--accent-brand); }
+        .citazione.dentro { background: none; padding: 40px 0 48px; overflow: visible; }
+        .citazione.dentro::before { top: -10px; }
+
+        /* ═══════ SCREENSHOT su fondo scuro ═══════ */
+        .notte { background: var(--notte); color: #fff; }
+        .notte .section-label { color: #7fb0ff; }
+        .notte .section-desc { color: rgba(255,255,255,0.6); }
+        .shots { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+        .shot { margin: 0; background: var(--notte-card); border: 1px solid var(--notte-bordo); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition-base); }
+        .shot:hover { border-color: rgba(127,176,255,0.35); box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
+        .shot-img { display: block; width: 100%; padding: 0; border: 0; background: #0a0f1d; cursor: zoom-in; }
+        .shot-img img { display: block; width: auto; max-width: 100%; height: auto; max-height: 720px; margin: 0 auto; }
+        .shot figcaption { padding: 18px 24px 22px; }
+        .shot-meta { display: flex; align-items: center; gap: 10px; }
+        .shot-nome { font-weight: 700; font-size: 17px; }
+        .shot-data { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.5); padding: 2px 8px; border: 1px solid var(--notte-bordo); border-radius: 100px; }
+        .shot-quote { margin-top: 8px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.78); }
+        .nota { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 14px; line-height: 1.6; text-align: center; }
+
+        /* ═══════ RISPONDO IO ═══════ */
+        .io-card { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; max-width: 820px; margin: 0 auto; padding: 36px 40px; border-radius: 24px; background: linear-gradient(135deg, #0b1a3a, #070b16); color: #fff; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+        .io-card::after { content: ''; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(37,211,102,0.18), transparent 70%); }
+        .io-foto { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; border: 3px solid #2f7bff; box-shadow: 0 0 0 6px rgba(47,123,255,0.18), 0 0 40px rgba(47,123,255,0.35); }
+        .io-titolo { font-size: clamp(22px, 3vw, 28px); font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+        .io-testo { font-size: 15px; color: rgba(255,255,255,0.72); margin-bottom: 22px; max-width: 460px; }
+        .io-azioni { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative; z-index: 1; }
+        .io-ris { font-size: 14px; font-weight: 600; color: #7fb0ff; text-decoration: none; }
+        .io-ris:hover { text-decoration: underline; }
+
+        /* ═══════ FINESTRA (ingrandimento screenshot) ═══════ */
+        .modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5,8,18,0.9); }
+        .modal.aperto { display: flex; }
+        .modal-inner { position: relative; width: min(1100px, 100%); }
+        .modal-inner img { display: block; max-width: 100%; max-height: calc(100vh - 100px); margin: 0 auto; border-radius: var(--radius-md); }
+        .modal-close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: #fff; color: var(--text-primary); font-size: 20px; line-height: 1; }
+
+        /* ═══════ FOOTER (come index.html) ═══════ */
+        .footer { padding: 36px 0; border-top: 1px solid var(--border-subtle); }
+        .footer-legal { display: flex; flex-direction: column; gap: 14px; }
+        .footer-entity { font-size: 12px; color: var(--text-secondary); line-height: 1.7; }
+        .footer-entity a { color: var(--accent-brand); text-decoration: none; }
+        .footer-entity a:hover { text-decoration: underline; }
+        .footer-disclaimer { font-size: 11px; color: var(--text-muted); line-height: 1.7; }
+
+        /* ═══════ VERSIONE INCORPORATA (feedback.html?embed=1) per la landing di Luca ═══════ */
+        body.embed .navbar, body.embed .footer, body.embed .io-ris { display: none; }
+        body.embed .hero { padding-top: 0; }
+
+        @media (max-width: 860px) {
+            .video-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+            .io-card { grid-template-columns: 1fr; text-align: center; padding: 32px 22px; gap: 18px; }
+            .io-foto { margin: 0 auto; width: 120px; height: 120px; }
+            .io-testo { margin-left: auto; margin-right: auto; }
+            .io-azioni { justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 0 16px; }
+            .navbar .container { padding: 0 12px; gap: 10px; }
+            .nav-brand { flex-shrink: 1; min-width: 0; }
+            .nav-logo-img { height: 24px; max-width: 100%; object-fit: contain; }
+            .nav-actions { gap: 8px; flex-shrink: 0; }
+            .nav-whatsapp, .nav-back { font-size: 10px; letter-spacing: 0.04em; padding: 6px 11px; }
+            .hero-banner { height: 170px; }
+            .numeri { flex-direction: column; border-radius: 16px; }
+            .numero { justify-content: center; padding: 10px 22px; }
+            .numero + .numero { border-left: 0; border-top: 1px solid var(--notte-bordo); }
+            .section { padding: 52px 0; }
+            .citazione { padding: 48px 0; }
+            .shots { gap: 20px; }
+            .shot figcaption { padding: 14px 16px 16px; }
+        }
+    </style>
+    <script>if (/[?&]embed=1/.test(location.search)) document.documentElement.className = 'embed';</script>
+</head>
+<body>
+    <script>if (document.documentElement.className === 'embed') document.body.classList.add('embed');</script>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <picture>
+                    <source srcset="logo.webp" type="image/webp">
+                    <img src="logo.png" alt="LargeTrader" class="nav-logo-img" width="408" height="72" decoding="async">
+                </picture>
+            </div>
+            <div class="nav-actions">
+                <a class="nav-whatsapp" href="https://wa.me/393478982799?text=Voglio%20informazioni%20su%20Scalping%20Open%20Flow" target="_blank" rel="noopener noreferrer" aria-label="Scrivici su WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <picture>
+            <source type="image/webp" sizes="100vw" srcset="banner-800.webp 800w, banner-1400.webp 1400w, banner-1983.webp 1983w">
+            <img src="banner-1983.webp" alt="Scalping Open Flow" class="hero-banner" width="1983" height="793" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="hero-body container">
+            <p class="hero-label">Feedback dei clienti</p>
+            <h1 class="hero-title">Le parole dei clienti.<br><span class="accent">Le loro operazioni.</span></h1>
+            <p class="hero-sub">Testimonianze dal vivo e messaggi che i clienti di Scalping Open Flow ci mandano dopo le sessioni.</p>
+            <div class="numeri">
+                <div class="numero"><b id="n-video">3</b><span>testimonianze video</span></div>
+                <div class="numero"><b id="n-shot">12</b><span>messaggi dei clienti</span></div>
+                <div class="numero"><b>2026</b><span>in continuo aggiornamento</span></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section" id="video">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Testimonianze video</p>
+                <h2 class="section-title">Dal vivo a «Il Nasdaq è servito»</h2>
+                <p class="section-desc">Clienti che hanno raccontato la loro esperienza.</p>
+            </div>
+            <div class="video-grid">
+                <!-- Per aggiungere un video: copiare un blocco video-card e mettere in data-video il link YouTube (anche youtu.be/…). -->
+                <div class="video-card" data-video="https://youtu.be/oSXDVkc865M">
+                    <div class="video-frame"></div>
+                    <div class="video-info"><p class="video-nome">Giacomo</p><p class="video-riga">Il Nasdaq è servito</p></div>
+                </div>
+                <div class="video-card" data-video="https://youtu.be/Pqn_8wrkbyg">
+                    <div class="video-frame"></div>
+                    <div class="video-info"><p class="video-nome">Armando</p><p class="video-riga">Il Nasdaq è servito</p></div>
+                </div>
+                <div class="video-card" data-video="https://youtu.be/Ov95D7S1Yq8">
+                    <div class="video-frame"></div>
+                    <div class="video-info"><p class="video-nome">Matteo</p><p class="video-riga">Il Nasdaq è servito</p></div>
+                </div>
+            </div>
+            <div class="wa-sotto">
+                <a class="btn-wa" href="https://wa.me/393478982799?text=Voglio%20informazioni%20su%20Scalping%20Open%20Flow" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Scrivimi su WhatsApp</a>
+                <p class="wa-chi">Risponde Andrea Tropea in persona</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section notte" id="messaggi">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Messaggi e operazioni</p>
+                <h2 class="section-title">Cosa ci scrivono i clienti</h2>
+                <p class="section-desc">Screenshot originali delle chat e delle piattaforme. Clicca per ingrandire.</p>
+            </div>
+            <div class="citazione dentro">
+                <p>«Il sistema che hai creato è impressionante!»</p>
+                <cite>Giacomo, cliente</cite>
+            </div>
+            <!-- Per aggiungere uno screenshot: caricare il file nella radice del sito (es. fb-13.webp)
+                 e copiare un blocco <figure class="shot">…</figure> cambiando file, misure, nome, data e frase. -->
+            <div class="shots">
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-12.webp" alt="Messaggio di Matteo" width="1600" height="686" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Matteo</span><span class="shot-data">30/10</span></p><p class="shot-quote">«Chiudo il mese con il mio conto da 7000$ in profitto di 949$»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-05.webp" alt="Messaggio di Cliente · conto prop" width="1600" height="1117" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Cliente · conto prop</span><span class="shot-data">02/12</span></p><p class="shot-quote">«Questo è il trade fatto oggi con il conto prop. Col tempo imparerò a gestire meglio»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-03.webp" alt="Messaggio di Leonardo" width="1600" height="1074" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Leonardo</span></p><p class="shot-quote">«Sei un grande! Grazie Andrea, e grazie anche quando non andrà a buon fine»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-10.webp" alt="Messaggio di Giacomo" width="1600" height="1778" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Giacomo</span></p><p class="shot-quote">«Il sistema che hai creato è impressionante!»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-06.webp" alt="Messaggio di Cliente · conto prop" width="1600" height="926" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Cliente · conto prop</span><span class="shot-data">03/12</span></p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-01.webp" alt="Messaggio di Matteo" width="1600" height="1019" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Matteo</span><span class="shot-data">03/12</span></p><p class="shot-quote">«E anche oggi 👍»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-04.webp" alt="Messaggio di Cliente · conto reale" width="1600" height="782" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Cliente · conto reale</span><span class="shot-data">24/11</span></p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-02.webp" alt="Messaggio di Davide" width="1600" height="728" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Davide</span><span class="shot-data">01/12</span></p><p class="shot-quote">«Beccato bene. Ho aspettato che si calmasse e poi ho colpito»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-11.webp" alt="Messaggio di Leonardo" width="1600" height="880" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Leonardo</span><span class="shot-data">11/11</span></p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-08.webp" alt="Messaggio di Davide" width="1072" height="1234" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Davide</span></p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-07.webp" alt="Messaggio di Matteo" width="1600" height="473" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Matteo</span></p><p class="shot-quote">«La lezione è servita: disciplina al 100%»</p></figcaption>
+                </figure>
+                <figure class="shot">
+                    <button type="button" class="shot-img" aria-label="Ingrandisci"><img src="fb-09.webp" alt="Messaggio di Andrea" width="1600" height="416" loading="lazy" decoding="async"></button>
+                    <figcaption><p class="shot-meta"><span class="shot-nome">Andrea</span></p><p class="shot-quote">«77 punti anche io, 12 secondi a mercato. Sei un grande»</p></figcaption>
+                </figure>
+            </div>
+            <div class="video-solo">
+                <p class="section-label">Gli screen spiegati da me</p>
+                <h3 class="solo-titolo">Cosa mi mandano i clienti, uno per uno</h3>
+                <div class="video-card" data-video="https://youtu.be/YbtegimL3bY">
+                    <div class="video-frame"></div>
+                    <div class="video-info"><p class="video-nome">Andrea Tropea</p><p class="video-riga">Messaggi e operazioni dei clienti, commentati</p></div>
+                </div>
+            </div>
+            <p class="nota">Risultati personali dei singoli clienti, ottenuti con size e conti diversi. Non sono una garanzia di risultati futuri.</p>
+        </div>
+    </section>
+
+    <section class="citazione chiara">
+        <div class="container">
+            <p>«La lezione è servita: disciplina al 100%»</p>
+            <cite>Matteo, cliente</cite>
+        </div>
+    </section>
+
+    <section class="section" id="contatti" style="padding-top: 8px;">
+        <div class="container">
+            <div class="io-card">
+                <img class="io-foto" src="andrea-foto.webp" alt="Andrea Tropea" width="360" height="360" loading="lazy">
+                <div>
+                    <p class="io-titolo">Rispondo io.</p>
+                    <p class="io-testo">Sono Andrea Tropea. Questo è il mio numero WhatsApp: scrivimi e ti rispondo personalmente.</p>
+                    <div class="io-azioni">
+                        <a class="btn-wa" href="https://wa.me/393478982799?text=Voglio%20informazioni%20su%20Scalping%20Open%20Flow" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Scrivimi su WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-inner">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Chiudi">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-legal">
+                <p class="footer-entity">Ideas Incubator AG - Stanserstrasse, 100 6373 Ennetbürgen - CHE-114.536.253 - <a href="mailto:privacy@ideasincubator.ch">privacy@ideasincubator.ch</a> - <a href="privacy-policy/">Privacy Policy</a> - <a href="termini-e-condizioni/">Termini e condizioni</a> - <a href="cookie-policy/">Cookie Privacy</a></p>
+                <p class="footer-disclaimer">Questo sito non fa parte del sito Facebook, Google, Youtube, o Facebook Inc, Google Inc, Youtube Inc. Inoltre, questo sito NON è approvato da Facebook, Google, Youtube in alcun modo. FACEBOOK è un marchio registrato di FACEBOOK, Inc, Youtube è un marchio registrato di Google Inc.</p>
+                <p class="footer-disclaimer">DISCLAIMER — Le informazioni, analisi, esempi operativi e contenuti presenti su questo sito sono forniti esclusivamente a scopo educativo e informativo e non costituiscono consulenza finanziaria, raccomandazioni personalizzate né gestione di portafogli o capitali di terzi. Ogni operazione mostrata o descritta rappresenta esclusivamente operatività personale a fini dimostrativi. Il trading sui mercati finanziari comporta rischi elevati, inclusa la possibilità di perdita totale o parziale del capitale investito. Le performance passate non garantiscono risultati futuri. Ogni utente è responsabile in modo autonomo delle proprie decisioni di investimento e della valutazione del proprio profilo di rischio. Il titolare del sito non si assume alcuna responsabilità per eventuali perdite o danni derivanti dall'utilizzo delle informazioni o degli strumenti forniti.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var PLAY = '<span class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+        var ATTESA = '<div class="video-attesa"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video in arrivo</div>';
+
+        // Stesso sistema di index.html: YouTube senza cookie, niente video di altri canali (rel=0),
+        // e alla fine il video si chiude da solo, cosi' i consigliati non compaiono mai.
+        function idYoutube(u) {
+            var m = String(u || '').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+            return m ? m[1] : null;
+        }
+        function srcYoutube(id) {
+            return 'https://www.youtube-nocookie.com/embed/' + id +
+                '?rel=0&modestbranding=1&playsinline=1&enablejsapi=1&autoplay=1&origin=' + encodeURIComponent(location.origin);
+        }
+        function ascoltaFine(iframe, alla) {
+            function onMsg(e) {
+                if (e.source !== iframe.contentWindow) return;
+                var d = e.data;
+                if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+                if (d && d.event === 'onStateChange' && d.info === 0) alla();
+                if (d && d.event === 'infoDelivery' && d.info && d.info.playerState === 0) alla();
+            }
+            window.addEventListener('message', onMsg);
+            iframe.addEventListener('load', function () {
+                iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*');
+                iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }), '*');
+            });
+            return function () { window.removeEventListener('message', onMsg); };
+        }
+
+        // ---- Riquadri video
+        document.querySelectorAll('.video-card').forEach(function (card) {
+            var frame = card.querySelector('.video-frame');
+            var url = card.getAttribute('data-video');
+            var yt = idYoutube(url);
+            if (!url) { frame.innerHTML = ATTESA; return; }
+            if (!yt) { frame.innerHTML = '<video controls playsinline preload="metadata" src="' + url + '"></video>'; return; }
+            function poster() {
+                frame.innerHTML = '';
+                var b = document.createElement('button');
+                b.type = 'button'; b.className = 'video-poster'; b.setAttribute('aria-label', 'Guarda il video');
+                b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg)';
+                b.innerHTML = PLAY;
+                b.addEventListener('click', function () {
+                    // un video alla volta: gli altri tornano copertina
+                    document.querySelectorAll('.video-card').forEach(function (c) { if (c !== card && c._poster) c._poster(); });
+                    frame.innerHTML = '';
+                    var f = document.createElement('iframe');
+                    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                    f.allowFullscreen = true;
+                    f.title = card.querySelector('.video-nome').textContent;
+                    f.src = srcYoutube(yt);
+                    frame.appendChild(f);
+                    var stop = ascoltaFine(f, function () { stop(); poster(); });
+                });
+                frame.appendChild(b);
+            }
+            card._poster = poster;
+            poster();
+        });
+
+        // ---- Contatori in alto: si aggiornano da soli aggiungendo video o screenshot
+        $('n-video').textContent = document.querySelectorAll('.video-grid .video-card').length;
+        $('n-shot').textContent = document.querySelectorAll('.shot').length;
+
+        // ---- Screenshot ingranditi
+        var modal = $('modal'), body = $('modal-body');
+        function chiudi() { modal.classList.remove('aperto'); modal.setAttribute('aria-hidden', 'true'); body.innerHTML = ''; }
+        document.querySelectorAll('.shot-img').forEach(function (s) {
+            s.addEventListener('click', function () {
+                var img = s.querySelector('img');
+                body.innerHTML = '<img src="' + img.getAttribute('src') + '" alt="' + img.alt.replace(/"/g, '&quot;') + '">';
+                modal.classList.add('aperto'); modal.setAttribute('aria-hidden', 'false');
+            });
+        });
+        $('modal-close').addEventListener('click', chiudi);
+        modal.addEventListener('click', function (e) { if (e.target === modal) chiudi(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
+    })();
+    </script>
+</body>
+</html>
