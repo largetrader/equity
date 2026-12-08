@@ -100,6 +100,8 @@
         .citazione.chiara { background: var(--bg-primary); color: var(--text-primary); }
         .citazione.chiara::before { color: rgba(61,111,181,0.08); }
         .citazione.chiara cite { color: var(--accent-brand); }
+        .citazione.dentro { background: none; padding: 40px 0 48px; overflow: visible; }
+        .citazione.dentro::before { top: -10px; }
 
         /* ═══════ SCREENSHOT su fondo scuro ═══════ */
         .notte { background: var(--notte); color: #fff; }
@@ -239,19 +241,16 @@
         </div>
     </section>
 
-    <section class="citazione">
-        <div class="container">
-            <p>«Il sistema che hai creato è impressionante!»</p>
-            <cite>Giacomo, cliente</cite>
-        </div>
-    </section>
-
     <section class="section notte" id="messaggi">
         <div class="container">
             <div class="section-header">
                 <p class="section-label">Messaggi e operazioni</p>
                 <h2 class="section-title">Cosa ci scrivono i clienti</h2>
                 <p class="section-desc">Screenshot originali delle chat e delle piattaforme. Clicca per ingrandire.</p>
+            </div>
+            <div class="citazione dentro">
+                <p>«Il sistema che hai creato è impressionante!»</p>
+                <cite>Giacomo, cliente</cite>
             </div>
             <!-- Per aggiungere uno screenshot: caricare il file nella radice del sito (es. fb-13.webp)
                  e copiare un blocco <figure class="shot">…</figure> cambiando file, misure, nome, data e frase. -->
